@@ -58,13 +58,7 @@ Generated using standard sampling (`temperature=0.8`, `top_p=0.9`) with no repet
 - **Precision consistency:** quantization compute dtype (`bfloat16`) matches training precision (`bf16=True`) to avoid numerical instability.
 - **Checkpoint selection by evaluation, not by default:** rather than assuming the final epoch is best, checkpoint choice was driven by comparing validation loss across epochs.
 
-## What I'd improve next
-
-- Save checkpoints to persistent storage (Google Drive) during training rather than local Colab disk, to avoid losing checkpoints on session disconnect
-- Filter out the small fraction (~5%) of training examples exceeding the chosen `max_length`, removing any truncation risk for outlier-length examples
-- Expand the evaluation set for a more reliable validation loss signal
-- Extend to a reward model / preference-based training stage on top of this SFT model
 
 ## Tech stack
 
-`transformers`, `peft`, `bitsandbytes`, `datasets`, PyTorch, Google Colab
+`transformers`, `peft`, `bitsandbytes`, `datasets`, `PyTorch`, `Google Colab`
